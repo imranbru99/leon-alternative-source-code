@@ -1,0 +1,8 @@
+{{define "extradocs"}}<h2>Say something</h2><pre>curl -X POST {{.Base}}/api/v1/say \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"text": "add lemons to the shopping list", "device": "kitchen"}'</pre><p>The answer contains <code>reply</code>, <code>status</code> (answered, missed or failed), <code>skill</code>, <code>confidence</code> and <code>slots</code>. Timers ring for the person who created the key.</p><h2>A skill that calls your service</h2><pre>curl -X POST {{.Base}}/api/v1/skills \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"name": "Room temperature", "action": "web_request",
+       "examples": "how warm is the {room}",
+       "url": "https://sensors.example.com/{room}", "path": "current.temperature",
+       "reply": "It is {result} degrees in the {room}."}'</pre>{{end}}
