@@ -187,7 +187,7 @@ func (s *service) act(c context.Context, ws, u Row, m Match, all []Row, now time
 			res = "On the " + in["list"] + " list: " + join(xs) + "."
 		}
 	case "list_remove":
-		n, err := s.a.DB.Run("UPDATE items SET status='done' WHERE workspace_id=? AND list=? AND status='open' AND lower(item)=lower(?)", wid, in["list"], in["item"])
+		n, err := s.a.DB.Changed("UPDATE items SET status='done' WHERE workspace_id=? AND list=? AND status='open' AND lower(item)=lower(?)", wid, in["list"], in["item"])
 		if err != nil {
 			return "", err
 		}
