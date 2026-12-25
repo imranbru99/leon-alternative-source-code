@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 		{Href: "/app/skills", Label: "Skills", Icon: "brain", Min: "viewer"}, {Href: "/app/bench", Label: "Test bench", Icon: "check", Min: "viewer"}, {Href: "/app/missed", Label: "Missed phrases", Icon: "help", Min: "editor"}, {Href: "/app/packs", Label: "Skill packs", Icon: "layers", Min: "manager"},
 		{Href: "/app/items", Label: "Lists", Icon: "list", Min: "viewer"}, {Href: "/app/alarms", Label: "Timers", Icon: "clock", Min: "viewer"}, {Href: "/app/requests", Label: "History", Icon: "chart", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"requests": "requests"},
+	Metrics: map[string]string{"requests": "requests"},
+	Post: platform.Post{Title: "Teach it the way people really talk", Summary: "Good voice commands come from missed ones.",
+		Body: "Nobody says “activate illumination”. People say “light, please”, “it is dark in here” or just “lamp”.\n\nBegin with three phrases for each skill and use it for a week. Then read the list of sentences that were not understood. It is the best teacher you have, because it contains the words your family or your team really use.\n\nAdd those sentences and test the old ones again. Corvid keeps missed sentences for this reason, and its test bench shows which skill a phrase would start, without running it."},
 	About:     []string{"Crows learn by watching. Corvid learns from examples: a phrase you write, or one it missed yesterday.", "Everything it can do is a skill you can open, change, pause or delete."},
 	DocsIntro: "Send phrases from any device, read the answer and manage skills, lists and timers.",
 }
